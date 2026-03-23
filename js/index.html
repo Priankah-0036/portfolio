@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Priyankah Ng'endo — Computing student at Jomo Kenyatta University of Agriculture and Technology">
+  <title>Priyankah Ng'endo | Portfolio</title>
+  
+  <style>
+    /* === 1. RESET & BOX-SIZING === */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* === 2. CSS CUSTOM PROPERTIES (HEAVY DARK METALLIC) === */
+    :root {
+      --clr-primary:  #f8fafc;  /* Crisp White for headings/logos */
+      --clr-accent:   #c27842;  /* Rich Copper/Bronze for pops of color */
+      --clr-text:     #cbd5e1;  /* Light slate for readable body text */
+      --clr-muted:    #94a3b8;  
+      --clr-glass:    rgba(10, 15, 30, 0.65); /* Dark, moody frosted glass */
+      --clr-border:   rgba(255, 255, 255, 0.1); /* Very subtle edge highlight */
+      --radius:       16px;     
+      --shadow:       0 8px 32px rgba(0, 0, 0, 0.6); /* Deeper shadows for dark mode */
+      --max-width:    1100px;
+      
+      /* Heavy Midnight Blue & Deep Brown Metallic Sheen */
+      --bg-gradient:  linear-gradient(135deg, 
+                        #050a15 0%,   /* Void Blue / Near Black */
+                        #0a1128 20%,  /* Deep Midnight Blue */
+                        #1a2a4c 35%,  /* Blue Metallic Glint */
+                        #4a2c11 50%,  /* Rich Dark Espresso Brown */
+                        #6e431d 65%,  /* Copper/Bronze Glint */
+                        #0a1128 80%,  /* Deep Midnight Blue */
+                        #02040a 100%  /* Void Black */
+                      );
+    }
+
+    /* === 3. BASE TYPOGRAPHY & BACKGROUND === */
+    body {
+      font-family: 'Inter', system-ui, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--clr-text);
+      background: var(--bg-gradient);
+      background-attachment: fixed; /* Locks the heavy sheen in place */
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.15; color: var(--clr-primary); }
+    h2 { font-size: 1.9rem; margin-bottom: 1rem; color: var(--clr-primary); }
+    h3 { font-size: 1.2rem; color: var(--clr-primary); }
+    a  { color: var(--clr-accent); }
+    img{ max-width: 100%; height: auto; display: block; }
+
+    /* === 4. LAYOUT CONTAINER === */
+    .container { max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem; }
+
+    /* === 5. SKIP LINK === */
+    .skip-link { position: absolute; top: -100px; left: 0; background: var(--clr-accent); color: white; padding: 0.5rem 1rem; z-index: 9999; text-decoration: none; }
+    .skip-link:focus { top: 0; }
+
+    /* === 6. HEADER + NAVIGATION (DARK GLASSMORPHISM) === */
+    header {
+      background: var(--clr-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--clr-border);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+    .logo { font-size: 1.3rem; font-weight: 700; color: var(--clr-primary); text-decoration: none; letter-spacing: -0.02em; }
+    nav ul  { list-style: none; display: flex; gap: 1.5rem; }
+    nav a   { color: var(--clr-text); text-decoration: none; font-size: 0.95rem; font-weight: 600; padding-bottom: 2px; border-bottom: 2px solid transparent; transition: all 0.2s; }
+    nav a:hover, nav a.active { color: var(--clr-accent); border-bottom-color: var(--clr-accent); }
+
+    /* === 7. HERO SECTION === */
+    .hero { padding: 6rem 1.5rem; text-align: center; }
+    .hero .accent { color: var(--clr-accent); text-shadow: 0 0 20px rgba(194, 120, 66, 0.4); /* Adds a subtle copper glow */ }
+    .hero .tagline { font-size: 1.15rem; font-weight: 500; color: var(--clr-accent); margin: 0.75rem 0 0.5rem; }
+    .hero p { max-width: 580px; margin: 0 auto 2rem; font-size: 1.05rem; }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* === 8. BUTTONS === */
+    .btn { display: inline-block; padding: 0.8rem 2rem; background: var(--clr-accent); color: #ffffff; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 0.95rem; border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 15px rgba(194, 120, 66, 0.3); }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(194, 120, 66, 0.5); }
+    .btn-outline { background: transparent; border: 2px solid var(--clr-accent); color: var(--clr-accent); box-shadow: none; }
+    .btn-outline:hover { background: var(--clr-accent); color: white; box-shadow: 0 6px 20px rgba(194, 120, 66, 0.3); }
+
+    /* === 9. FOOTER === */
+    footer { background: var(--clr-glass); backdrop-filter: blur(16px); border-top: 1px solid var(--clr-border); text-align: center; padding: 1.5rem; font-size: 0.875rem; margin-top: 4rem; color: var(--clr-muted); }
+
+    /* === 10. MEDIA QUERIES === */
+    @media (max-width: 375px) { .hero { padding: 3rem 1rem; } h1 { font-size: 2.2rem; } }
+    @media (max-width: 767px) { header .container { flex-direction: column; text-align: center; } nav ul { gap: 1rem; flex-wrap: wrap; justify-content: center; } }
+    @media (min-width: 768px) { .hero { padding: 8rem 1.5rem; } }
+    @media (min-width: 1280px) { .hero h1 { font-size: 4rem; } .container { max-width: 1200px; } }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header>
+    <div class="container">
+      <a href="index.html" class="logo">Priyankah Ng'endo</a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <h1>Hi, I'm <span class="accent">Priyankah Ng'endo</span></h1>
+        <p class="tagline">Computing Student · ICS 2215 · Jomo Kenyatta University of Agriculture and Technology</p>
+        <p>Passionate about networking, web development, and emerging technology.</p>
+        <div class="hero-btns">
+          <a href="projects.html" class="btn">View My Projects</a>
+          <a href="contact.html" class="btn btn-outline">Get In Touch</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Priyankah Ng'endo — ICS 2215, Dept. of Computing</p>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

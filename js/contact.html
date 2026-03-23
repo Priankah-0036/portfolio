@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Priyankah Ng'endo — Computing student at Jomo Kenyatta University of Agriculture and Technology">
+  <title>Priyankah Ng'endo | Contact</title>
+  
+  <style>
+    /* === 1. RESET & CSS CUSTOM PROPERTIES === */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --clr-primary:  #f8fafc;  
+      --clr-accent:   #c27842;  
+      --clr-text:     #cbd5e1;  
+      --clr-muted:    #94a3b8;  
+      --clr-glass:    rgba(10, 15, 30, 0.65); 
+      --clr-border:   rgba(255, 255, 255, 0.1);  
+      --radius:       16px;     
+      --shadow:       0 8px 32px rgba(0, 0, 0, 0.6); 
+      --max-width:    1100px;
+      --bg-gradient:  linear-gradient(135deg, #050a15 0%, #0a1128 20%, #1a2a4c 35%, #4a2c11 50%, #6e431d 65%, #0a1128 80%, #02040a 100%);
+    }
+
+    /* === 2. BASE TYPOGRAPHY === */
+    body { font-family: 'Inter', system-ui, Arial, sans-serif; font-size: 16px; line-height: 1.65; color: var(--clr-text); background: var(--bg-gradient); background-attachment: fixed; }
+    h2 { font-size: 1.9rem; margin-bottom: 1rem; color: var(--clr-primary); text-align: center;}
+    a  { color: var(--clr-accent); }
+    .container { max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem; }
+    .skip-link { position: absolute; top: -100px; left: 0; background: var(--clr-accent); color: white; padding: 0.5rem 1rem; z-index: 9999; text-decoration: none; }
+    .skip-link:focus { top: 0; }
+
+    /* === 3. HEADER === */
+    header { background: var(--clr-glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding: 1rem 0; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--clr-border); box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+    .logo { font-size: 1.3rem; font-weight: 700; color: var(--clr-primary); text-decoration: none; letter-spacing: -0.02em; }
+    nav ul  { list-style: none; display: flex; gap: 1.5rem; }
+    nav a   { color: var(--clr-text); text-decoration: none; font-size: 0.95rem; font-weight: 600; padding-bottom: 2px; border-bottom: 2px solid transparent; transition: all 0.2s; }
+    nav a:hover, nav a.active { color: var(--clr-accent); border-bottom-color: var(--clr-accent); }
+
+    /* === 4. CONTACT FORM (DARK UI) === */
+    .contact-section  { padding: 4rem 0; }
+    .contact-form     { 
+      max-width: 620px; 
+      margin: 0 auto; 
+      background: var(--clr-glass); 
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 3rem 2.5rem; 
+      border-radius: var(--radius); 
+      border: 1px solid var(--clr-border); 
+      box-shadow: var(--shadow); 
+    }
+    .form-group       { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.6rem; }
+    label             { font-size: 0.9rem; font-weight: 600; color: var(--clr-primary); } /* Labels are bright white */
+    
+    input, select, textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.15); /* Subtler border for dark mode */
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-family: inherit;
+      color: #ffffff; /* User types in pure white */
+      background-color: rgba(10, 15, 30, 0.4); /* Dark translucent inputs */
+      transition: all 0.2s;
+    }
+    
+    /* Modify placeholder text color for dark mode */
+    input::placeholder, select::placeholder, textarea::placeholder {
+      color: rgba(255,255,255,0.4);
+    }
+    
+    /* Change input options dropdown background to dark (since native selects don't like glass) */
+    select option { background-color: #0a1128; color: white; }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--clr-accent);
+      background-color: rgba(10, 15, 30, 0.7);
+      box-shadow: 0 0 0 4px rgba(194, 120, 66, 0.2); 
+    }
+    
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 1rem 2rem;
+      background: var(--clr-accent);
+      color: #ffffff;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 1rem;
+      box-shadow: 0 4px 15px rgba(194, 120, 66, 0.3);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(194, 120, 66, 0.5); }
+
+    footer { background: var(--clr-glass); backdrop-filter: blur(16px); border-top: 1px solid var(--clr-border); text-align: center; padding: 1.5rem; font-size: 0.875rem; margin-top: 4rem; color: var(--clr-muted); }
+
+    /* === 5. MEDIA QUERIES === */
+    @media (max-width: 375px) { .contact-form { padding: 1.5rem; } }
+    @media (max-width: 767px) { header .container { flex-direction: column; text-align: center; } nav ul { gap: 1rem; flex-wrap: wrap; justify-content: center; } }
+    @media (min-width: 1280px) { .container { max-width: 1200px; } }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header>
+    <div class="container">
+      <a href="index.html" class="logo">Priyankah Ng'endo</a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="contact-section">
+      <div class="container">
+        <h2>Get In Touch</h2>
+        <form class="contact-form" action="#" method="POST" novalidate>
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Jane Doe" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="jane@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject">
+              <option value="">Select a subject</option>
+              <option>Collaboration</option>
+              <option>Employment Opportunity</option>
+              <option>General Enquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="msg">Message</label>
+            <textarea id="msg" name="message" rows="5" placeholder="How can I help you?" required></textarea>
+          </div>
+          <button type="submit" class="btn">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container"><p>&copy; <span id="year"></span> Priyankah Ng'endo — ICS 2215, Dept. of Computing</p></div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
